@@ -54,7 +54,7 @@ export default function Scene({ root, setActive }) {
         flight = distance < 1 ? current : 1 - current
         tunnel.style.opacity = fly
         tunnel.hidden = !inTunnel
-        stage.parentElement.classList.toggle('sg-night', fly > .65)
+        stage.parentElement.classList.toggle('solynk-night', fly > .65)
         const fade = t => ease((t - .44) / .12)
         const layers = [morning, macro, evening]
         const opacity = [1 - fade(enter), fade(enter) * (1 - fade(exit)), fade(exit)]
@@ -100,12 +100,12 @@ export default function Scene({ root, setActive }) {
   }, [root, setActive])
 
   return (
-    <div ref={view} className="sg-stage" aria-hidden="true">
-      <div className="sg-shot sg-dawn">
+    <div ref={view} className="solynk-stage" aria-hidden="true">
+      <div className="solynk-shot solynk-dawn">
         <img src={dawn} fetchPriority="high" alt="" />
-        <div className="sg-sky"><div className="sg-sun" /></div>
+        <div className="solynk-sky"><div className="solynk-sun" /></div>
       </div>
-      <div className="sg-shot sg-macro">
+      <div className="solynk-shot solynk-macro">
         <img src={detector} alt="" />
         <svg viewBox="0 0 1672 941" fill="none">
           <path d="M812 249 273 717M671 210 36 662M477 164 0 479" />
@@ -113,8 +113,8 @@ export default function Scene({ root, setActive }) {
           <circle cx="893" cy="677" r="7" fill="white" />
         </svg>
       </div>
-      <div className="sg-shot sg-dusk"><img src={dusk} alt="" /></div>
-      <div className="sg-tunnel" hidden>
+      <div className="solynk-shot solynk-dusk"><img src={dusk} alt="" /></div>
+      <div className="solynk-tunnel" hidden>
         <img src={energy} alt="" />
         <canvas />
       </div>

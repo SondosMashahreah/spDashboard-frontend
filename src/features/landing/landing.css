@@ -16,7 +16,7 @@
   font-weight: 800;
   font-display: swap;
 }
-.sg {
+.solynk {
   --navy: #0c3362;
   --sky: #c3d3e0;
   --blue: #6ea6cd;
@@ -27,14 +27,14 @@
   background: var(--sky);
   isolation: isolate;
 }
-.sg button {
+.solynk button {
   background: none;
   border-radius: 0;
   color: inherit;
   padding: 0;
   font: inherit;
 }
-.sg .sg-bar {
+.solynk .solynk-bar {
   position: fixed;
   z-index: 4;
   top: 0;
@@ -46,17 +46,17 @@
   transition: color .3s, background .3s;
   background: linear-gradient(#c3d3e0 65%, #c3d3e000);
 }
-.sg.sg-night .sg-bar { color: white; background: linear-gradient(#061630cc, transparent) }
-.sg .sg-logo {
+.solynk.solynk-night .solynk-bar { color: white; background: linear-gradient(#061630cc, transparent) }
+.solynk .solynk-logo {
   display: flex;
   align-items: center;
   gap: 9px;
   font: bold clamp(22px, 2vw, 34px)/1 Arial, sans-serif;
   letter-spacing: -1.3px;
 }
-.sg-bar nav { direction: rtl; font-size: 17px; font-weight: 700; gap: clamp(22px,3.2vw,70px) }
-.sg-bar nav button { position: relative; padding-block: 10px }
-.sg-bar nav button::after {
+.solynk-bar nav { direction: rtl; font-size: 17px; font-weight: 700; gap: clamp(22px,3.2vw,70px) }
+.solynk-bar nav button { position: relative; padding-block: 10px }
+.solynk-bar nav button::after {
   content: '';
   position: absolute;
   bottom: 2px; right: 0; left: 0;
@@ -65,9 +65,9 @@
   transform: scaleX(0);
   transition: transform .3s;
 }
-.sg-bar button:is(:hover,[aria-current])::after { transform: scaleX(1) }
-.sg main { width: 100%; position: relative }
-.sg section {
+.solynk-bar button:is(:hover,[aria-current])::after { transform: scaleX(1) }
+.solynk main { width: 100%; position: relative }
+.solynk section {
   position: relative;
   display: flex;
   justify-content: flex-end;
@@ -76,13 +76,13 @@
   padding: calc(var(--bar) + 16px) 10vw 78px;
   outline: none;
 }
-.sg section:nth-child(2) {
+.solynk section:nth-child(2) {
   margin-block: 94svh 82svh;
   padding: calc(var(--bar) + 24px) 5vw 8svh;
   justify-content: flex-start;
 }
-.sg section:last-child { padding-bottom: 30px }
-.sg-form {
+.solynk section:last-child { padding-bottom: 30px }
+.solynk-form {
   width: min(410px, 38vw);
   background: linear-gradient(135deg,#ffffff95,#f6fbff57);
   padding: clamp(28px, 3vw, 40px);
@@ -91,17 +91,17 @@
   box-shadow: 0 24px 70px -24px #133d6740, inset 0 1px white;
   backdrop-filter: blur(18px);
 }
-.sg :is(h1,h2) {
+.solynk :is(h1,h2) {
   margin: 0;
   font-size: clamp(32px, 3vw, 42px);
   line-height: 1.18;
   letter-spacing: -.025em;
   font-weight: 800;
 }
-.sg-form p { margin: 10px 0 20px; font-size: 16px; color: #365877 }
-.sg-form p:empty { display: none }
-.sg-form label { display: block; margin: 18px 0 6px; font-weight: 700 }
-.sg-field, .sg-form > input, .sg-form textarea {
+.solynk-form p { margin: 10px 0 20px; font-size: 16px; color: #365877 }
+.solynk-form p:empty { display: none }
+.solynk-form label { display: block; margin: 18px 0 6px; font-weight: 700 }
+.solynk-field, .solynk-form > input, .solynk-form textarea {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -114,8 +114,8 @@
   color: #20486d;
   font: inherit;
 }
-.sg-form textarea { padding-block: 10px; resize: vertical }
-.sg-field input {
+.solynk-form textarea { padding-block: 10px; resize: vertical }
+.solynk-field input {
   flex: 1;
   min-width: 0;
   font: 16px Arial, sans-serif;
@@ -124,16 +124,16 @@
   background: transparent;
   outline: none;
 }
-.sg-field:focus-within, .sg-form > :is(input,textarea):focus { outline: 2px solid #2d719e }
-.sg-field button { display: grid; place-items: center; min-height: 44px; min-width: 36px }
-.sg-form .sg-submit, .sg .sg-scroll {
+.solynk-field:focus-within, .solynk-form > :is(input,textarea):focus { outline: 2px solid #2d719e }
+.solynk-field button { display: grid; place-items: center; min-height: 44px; min-width: 36px }
+.solynk-form .solynk-submit, .solynk .solynk-scroll {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 14px;
   font-weight: 700;
 }
-.sg-form .sg-submit {
+.solynk-form .solynk-submit {
   background: var(--navy);
   color: white;
   width: 100%;
@@ -143,20 +143,20 @@
   box-shadow: 0 9px 22px -9px #0c336285;
   transition: background .25s;
 }
-.sg-form .sg-submit:hover { background: #165486 }
-.sg .sg-scroll {
+.solynk-form .solynk-submit:hover { background: #165486 }
+.solynk .solynk-scroll {
   position: absolute;
   bottom: 22px;
   left: 50%;
   translate: -50% 0;
   font-size: 15px;
 }
-.sg-scroll svg { border-radius: 50%; border: 1px solid #0c336263; width: 32px; height: 32px; padding: 6px }
-.sg-story { width: 36vw; max-width: 720px; font-size: clamp(17px, 1.22vw, 23px); line-height: 1.67 }
-.sg-story p { margin: .84em 0 0 }
-.sg-story p:last-child { padding-inline-start: 16px; border-right: 4px solid #ba8048; font-weight: 800 }
-.sg-story strong { font-weight: 800 }
-.sg-stage {
+.solynk-scroll svg { border-radius: 50%; border: 1px solid #0c336263; width: 32px; height: 32px; padding: 6px }
+.solynk-story { width: 36vw; max-width: 720px; font-size: clamp(17px, 1.22vw, 23px); line-height: 1.67 }
+.solynk-story p { margin: .84em 0 0 }
+.solynk-story p:last-child { padding-inline-start: 16px; border-right: 4px solid #ba8048; font-weight: 800 }
+.solynk-story strong { font-weight: 800 }
+.solynk-stage {
   position: fixed;
   inset: 0;
   direction: ltr;
@@ -164,7 +164,7 @@
   overflow: hidden;
   pointer-events: none;
 }
-.sg-shot {
+.solynk-shot {
   position: absolute;
   width: min(100vw, 180svh);
   aspect-ratio: 1672/941;
@@ -173,11 +173,11 @@
   mask-image: linear-gradient(to right, transparent, black 26%), linear-gradient(transparent,black 20%);
   mask-composite: intersect;
 }
-.sg-shot > img { width: 100%; display: block }
-.sg-dawn { animation: sg-light 2.6s ease-out both }
-.sg-macro, .sg-dusk { visibility: hidden }
-.sg-sky { position: absolute; inset: 0 0 48.5%; overflow: hidden }
-.sg-sun {
+.solynk-shot > img { width: 100%; display: block }
+.solynk-dawn { animation: solynk-light 2.6s ease-out both }
+.solynk-macro, .solynk-dusk { visibility: hidden }
+.solynk-sky { position: absolute; inset: 0 0 48.5%; overflow: hidden }
+.solynk-sun {
   position: absolute;
   width: 6.1%;
   aspect-ratio: 1;
@@ -186,115 +186,115 @@
   border-radius: 50%;
   background: radial-gradient(circle at 48% 42%,white 25%,#fffde7 65%,#ffdf96);
   box-shadow: 0 0 1vw .45vw #fff8d3, 0 0 3vw 1.6vw #ffdf9daa, 0 0 8vw 5vw #fff0cc8c;
-  animation: sg-rise 3.2s cubic-bezier(.21,.7,.24,1) both;
+  animation: solynk-rise 3.2s cubic-bezier(.21,.7,.24,1) both;
 }
-.sg-sun::before {
+.solynk-sun::before {
   content: '';
   position: absolute;
   inset: -250%;
   background: repeating-conic-gradient(#fff6cd44, transparent 5deg, transparent 14deg);
   mask-image: radial-gradient(black, transparent 69%);
 }
-.sg-macro {
+.solynk-macro {
   right: auto; left: 0; top: 50%; bottom: auto;
   translate: 0 -50%;
   mask-image: linear-gradient(to left, transparent, black 40%), linear-gradient(transparent,black 8%,black 91%,transparent);
 }
-.sg-macro svg, .sg-tunnel, .sg-tunnel > * { position: absolute; inset: 0; width: 100%; height: 100% }
-.sg-macro path {
+.solynk-macro svg, .solynk-tunnel, .solynk-tunnel > * { position: absolute; inset: 0; width: 100%; height: 100% }
+.solynk-macro path {
   stroke: #fff5bc;
   stroke-width: 3px;
   stroke-dasharray: 25 230;
   filter: drop-shadow(0 0 6px #ffad34);
-  animation: sg-current 2s linear infinite;
+  animation: solynk-current 2s linear infinite;
 }
-.sg-macro circle { animation: sg-blink 1.6s ease-in-out infinite alternate }
-.sg-tunnel { background: #020b20 }
-.sg-tunnel img { object-fit: cover; opacity: .45 }
+.solynk-macro circle { animation: solynk-blink 1.6s ease-in-out infinite alternate }
+.solynk-tunnel { background: #020b20 }
+.solynk-tunnel img { object-fit: cover; opacity: .45 }
 .leave-demo { position: fixed; z-index: 5; bottom: 18px; left: 18px; background: #0c3362; font: 700 15px Tajawal, Arial; box-shadow: 0 4px 12px #102d4b44 }
-@keyframes sg-current { to { stroke-dashoffset: -510 } }
-@keyframes sg-blink { from { opacity: .1 } }
-@keyframes sg-light { from { filter: brightness(.68) saturate(.8) } }
-@keyframes sg-rise { from { transform: translate(-120%, 340%); opacity: 0 } }
+@keyframes solynk-current { to { stroke-dashoffset: -510 } }
+@keyframes solynk-blink { from { opacity: .1 } }
+@keyframes solynk-light { from { filter: brightness(.68) saturate(.8) } }
+@keyframes solynk-rise { from { transform: translate(-120%, 340%); opacity: 0 } }
 @media(max-width: 960px) {
-  .sg section { padding-inline: 5vw }
-  .sg-form { width: min(420px,45vw) }
+  .solynk section { padding-inline: 5vw }
+  .solynk-form { width: min(420px,45vw) }
 }
 @media(max-width: 760px), (max-aspect-ratio: 4/5) {
-  .sg { --bar: 76px }
-  .sg .sg-bar { flex-direction: row; padding: 0 4vw; background: #c3d3e0ef; backdrop-filter: blur(14px) }
-  .sg .sg-logo { font-size: 18px; gap: 3px }
-  .sg-logo svg { width: 26px }
-  .sg-bar nav { gap: 3vw; font-size: 14px }
-  .sg section, .sg section:last-child {
+  .solynk { --bar: 76px }
+  .solynk .solynk-bar { flex-direction: row; padding: 0 4vw; background: #c3d3e0ef; backdrop-filter: blur(14px) }
+  .solynk .solynk-logo { font-size: 18px; gap: 3px }
+  .solynk-logo svg { width: 26px }
+  .solynk-bar nav { gap: 3vw; font-size: 14px }
+  .solynk section, .solynk section:last-child {
     justify-content: center;
     padding: calc(var(--bar) + 8px) 5vw clamp(230px, 63vw, 48svh);
     align-items: flex-start;
   }
-  .sg-form { width: min(100%, 430px); padding: 24px; border-radius: 23px }
-  .sg-form p { margin-block: 5px 12px; font-size: 15px }
-  .sg-form label { margin: 10px 0 4px }
-  .sg-form .sg-submit { margin-top: 18px }
-  .sg .sg-scroll { left: 5%; translate: none; font-size: 0; gap: 0 }
-  .sg-shot { width: min(185vw, 140svh); right: 0 }
-  .sg-sun { top: 62%; left: 85% }
-  .sg section:nth-child(2) { padding: calc(var(--bar) + 63vw) 0 0 }
-  .sg-story { width: 100%; padding: 32px 7vw 48px; background: var(--sky); max-width: none }
-  .sg-macro { top: calc(var(--bar) + 31vw); left: 0; width: 117vw }
+  .solynk-form { width: min(100%, 430px); padding: 24px; border-radius: 23px }
+  .solynk-form p { margin-block: 5px 12px; font-size: 15px }
+  .solynk-form label { margin: 10px 0 4px }
+  .solynk-form .solynk-submit { margin-top: 18px }
+  .solynk .solynk-scroll { left: 5%; translate: none; font-size: 0; gap: 0 }
+  .solynk-shot { width: min(185vw, 140svh); right: 0 }
+  .solynk-sun { top: 62%; left: 85% }
+  .solynk section:nth-child(2) { padding: calc(var(--bar) + 63vw) 0 0 }
+  .solynk-story { width: 100%; padding: 32px 7vw 48px; background: var(--sky); max-width: none }
+  .solynk-macro { top: calc(var(--bar) + 31vw); left: 0; width: 117vw }
 }
 @media(max-width: 385px) {
-  .sg .sg-logo { font-size: 16px }
-  .sg-bar nav { font-size: 12px; gap: 8px }
-  .sg-logo svg { display: none }
+  .solynk .solynk-logo { font-size: 16px }
+  .solynk-bar nav { font-size: 12px; gap: 8px }
+  .solynk-logo svg { display: none }
 }
 @media(prefers-reduced-motion: reduce) {
-  .sg *, .sg *::before, .sg *::after { animation: none !important; transition: none !important }
+  .solynk *, .solynk *::before, .solynk *::after { animation: none !important; transition: none !important }
 }
 @media(min-width:761px) and (max-height:740px) {
-  .sg-form { padding: 24px 32px }
-  .sg-form label { margin-top: 10px }
-  .sg-form p { margin: 6px 0 }
-  .sg-form .sg-submit { margin-top: 16px }
-  .sg-story { font-size: 16px; line-height: 1.53; width: 39vw }
-  .sg-story p { margin-top: .6em }
+  .solynk-form { padding: 24px 32px }
+  .solynk-form label { margin-top: 10px }
+  .solynk-form p { margin: 6px 0 }
+  .solynk-form .solynk-submit { margin-top: 16px }
+  .solynk-story { font-size: 16px; line-height: 1.53; width: 39vw }
+  .solynk-story p { margin-top: .6em }
 }
 @media(max-width:760px) and (max-height:730px) {
-  .sg { --bar: 60px }
-  .sg-form { padding: 16px 20px }
-  .sg-form p { font-size: 14px }
-  .sg-form label { margin-top: 6px }
-  .sg-field, .sg-form > input, .sg-form .sg-submit { min-height: 44px }
-  .sg-form textarea { height: 72px }
+  .solynk { --bar: 60px }
+  .solynk-form { padding: 16px 20px }
+  .solynk-form p { font-size: 14px }
+  .solynk-form label { margin-top: 6px }
+  .solynk-field, .solynk-form > input, .solynk-form .solynk-submit { min-height: 44px }
+  .solynk-form textarea { height: 72px }
 }
-.sg section:focus-within:has(:focus-visible:not(section)) { opacity: 1 !important }
-.sg-form :is(input,textarea,button) { scroll-margin-block: var(--bar) }
+.solynk section:focus-within:has(:focus-visible:not(section)) { opacity: 1 !important }
+.solynk-form :is(input,textarea,button) { scroll-margin-block: var(--bar) }
 
-.sg h1,
-.sg h2,
-.sg p,
-.sg label,
-.sg button:not(.sg-logo),
-.sg input,
-.sg textarea,
-.sg-story,
+.solynk h1,
+.solynk h2,
+.solynk p,
+.solynk label,
+.solynk button:not(.solynk-logo),
+.solynk input,
+.solynk textarea,
+.solynk-story,
 .leave-demo {
   font-family: 'Amiri', serif;
 }
 
-.sg h1,
-.sg h2 {
+.solynk h1,
+.solynk h2 {
   font-weight: 700;
 }
 
-.sg-story {
+.solynk-story {
   font-size: 21px;
   line-height: 1.8;
 }
 
-.sg-bar nav {
+.solynk-bar nav {
   font-size: 20px;
 }
 
-.sg-form label {
+.solynk-form label {
   font-size: 19px;
 }

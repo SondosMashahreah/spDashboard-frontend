@@ -15,7 +15,7 @@ export function downloadReadings(devices, range, read) {
   }
   const link = document.createElement('a')
   link.href = URL.createObjectURL(new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8' }))
-  link.download = 'SolarGuard-demo-' + date(range.from) + '-' + date(range.to) + '.csv'
+  link.download = 'Solynk-demo-' + date(range.from) + '-' + date(range.to) + '.csv'
   link.click()
   setTimeout(() => URL.revokeObjectURL(link.href), 1000)
 }

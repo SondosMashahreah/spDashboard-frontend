@@ -46,7 +46,7 @@ export default function Dashboard({ faults, onExit, children }) {
   return (
     <div className="db" lang={english ? 'en' : 'ar'} dir={english ? 'ltr' : 'rtl'}>
       <header>
-        <a href="#/" className="db-logo" dir="ltr"><Icon name="panel" /> SolarGuard</a>
+        <a href="#/" className="db-logo" dir="ltr"><Icon name="panel" /> Solynk</a>
         <nav aria-label={t('التنقل','Navigation')}>
           <a href="#/">{t('الرئيسية','Home')}</a>
           <a href="#/manage" aria-current={!faults ? 'page' : undefined}>{t('الإنتاج والقراءات','Energy')}</a>

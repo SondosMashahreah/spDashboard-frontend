@@ -24,7 +24,7 @@ export default function Owner({ account, page, onExit, onExpired }) {
   return (
     <div className="db" lang="ar" dir="rtl">
       <header>
-        <a href="#/" className="db-logo">SolarGuard</a>
+        <a href="#/" className="db-logo">Solynk</a>
         <nav aria-label="التنقل">
           <a href="#/">الرئيسية</a>
           <a href="#/manage" aria-current={!faults ? 'page' : undefined}>الإنتاج والقراءات</a>

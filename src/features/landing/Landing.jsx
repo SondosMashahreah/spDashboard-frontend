@@ -19,11 +19,11 @@ function Icon({ name }) {
 
 function About() {
   return (
-    <article className="sg-story">
+    <article className="solynk-story">
       <h2>من نحن</h2>
       <p>نحن طالبتان في تخصص هندسة الحاسوب في جامعة القدس – أبو ديس، المهندسة <strong>سندس مشاهرة</strong> والمهندسة <strong>سوار نصر الله</strong>.</p>
       <p>انطلقت فكرة مشروعنا من ملاحظتنا أن العديد من أصحاب أنظمة الطاقة الشمسية يواجهون صعوبة في فهم قراءات أنظمتهم، ومتابعة كفاءتها، ومعرفة مقدار استفادتهم منها، أو حتى اكتشاف الأعطال التي قد تؤثر في أدائها.</p>
-      <p>ومن هنا جاءت فكرة <bdi>SolarGuard</bdi>، وهو نظام ذكي يجمع بين جهاز منخفض التكلفة للكشف عن أعطال الألواح الشمسية، ومنصة رقمية متكاملة تتيح للمستخدم مراقبة أداء نظامه وإدارة قراءاته بطريقة بسيطة، دون الحاجة إلى معرفة تقنية أو هندسية مسبقة.</p>
+      <p>ومن هنا جاءت فكرة <bdi>Solynk</bdi>، وهو نظام ذكي يجمع بين جهاز منخفض التكلفة للكشف عن أعطال الألواح الشمسية، ومنصة رقمية متكاملة تتيح للمستخدم مراقبة أداء نظامه وإدارة قراءاته بطريقة بسيطة، دون الحاجة إلى معرفة تقنية أو هندسية مسبقة.</p>
       <p>عند اكتشاف خلل، تعمل المنصة على توضيح نوع العطل وربطه بالقراءات المتأثرة به، وتقدير تأثيره على إنتاج الطاقة والخسائر الناتجة عنه.</p>
       <p>نسعى من خلال مشروعنا إلى توظيف الهندسة والذكاء الاصطناعي لخدمة المجتمع، وتمكين الأفراد من الاستفادة بشكل أفضل من الطاقة الشمسية، والمساهمة في بناء مستقبل أكثر استدامة.</p>
       <p>رؤيتنا هي أن نجعل فهم الطاقة الشمسية وإدارتها في متناول الجميع.</p>
@@ -39,20 +39,20 @@ function Contact() {
     const data = new FormData(event.currentTarget)
     const body = [data.get('message'), data.get('name'), data.get('email')].join('\n\n')
     window.location.href = 'mailto:' + encodeURIComponent(recipient).replace('%40', '@') +
-      '?subject=SolarGuard&body=' + encodeURIComponent(body)
+      '?subject=Solynk&body=' + encodeURIComponent(body)
     setNotice('يتم الإرسال من تطبيق البريد بعد مراجعة المسوّدة.')
   }
   return (
-    <form className="sg-form" onSubmit={draft}>
+    <form className="solynk-form" onSubmit={draft}>
       <h2>تواصل معنا</h2>
       <p><bdi>{recipient}</bdi></p>
-      <label htmlFor="sg-name">الاسم</label>
-      <input id="sg-name" name="name" required maxLength={80} />
-      <label htmlFor="sg-reply">البريد الإلكتروني</label>
-      <input type="email" dir="ltr" id="sg-reply" name="email" required />
-      <label htmlFor="sg-message">رسالتك</label>
-      <textarea id="sg-message" name="message" required rows="3" maxLength={700} />
-      <button className="sg-submit">فتح تطبيق البريد <Icon name="mail" /></button>
+      <label htmlFor="solynk-name">الاسم</label>
+      <input id="solynk-name" name="name" required maxLength={80} />
+      <label htmlFor="solynk-reply">البريد الإلكتروني</label>
+      <input type="email" dir="ltr" id="solynk-reply" name="email" required />
+      <label htmlFor="solynk-message">رسالتك</label>
+      <textarea id="solynk-message" name="message" required rows="3" maxLength={700} />
+      <button className="solynk-submit">فتح تطبيق البريد <Icon name="mail" /></button>
       <p role="status">{notice}</p>
     </form>
   )
@@ -67,15 +67,15 @@ export default function Landing({ onEnter }) {
     section.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
   }
   return (
-    <div className="sg" lang="ar" dir="rtl" ref={root}>
+    <div className="solynk" lang="ar" dir="rtl" ref={root}>
       <Scene root={root} setActive={setActive} />
-      <header className="sg-bar">
-        <button className="sg-logo" onClick={() => go(0)} dir="ltr">
+      <header className="solynk-bar">
+        <button className="solynk-logo" onClick={() => go(0)} dir="ltr">
           <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
             <circle cx="24" cy="17" r="12" fill="#d69e5f"/>
             <path fill="#0C3362" d="M6 18h29l6 18H0Z"/>
             <path stroke="#C3D3E0" strokeWidth="2" d="M3 27h36M15 18l-3 18m13-18 3 18"/>
-          </svg>SolarGuard
+          </svg>Solynk
         </button>
         <nav aria-label="أقسام الصفحة">{chapters.map((title, i) =>
           <button key={title} aria-current={active === i ? 'location' : undefined} onClick={() => go(i)}>{title}</button>
@@ -84,7 +84,7 @@ export default function Landing({ onEnter }) {
       <main>
         <section tabIndex={-1} aria-label={chapters[0]}>
           <Login onEnter={onEnter} />
-          <button className="sg-scroll" onClick={() => go(1)}><Icon name="down" /> اكتشف المزيد</button>
+          <button className="solynk-scroll" onClick={() => go(1)}><Icon name="down" /> اكتشف المزيد</button>
         </section>
         <section tabIndex={-1} aria-label={chapters[1]}><About /></section>
         <section tabIndex={-1} aria-label={chapters[2]}><Contact /></section>

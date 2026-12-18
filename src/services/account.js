@@ -13,7 +13,7 @@ export async function request(path, body) {
     cache: 'no-store',
     signal: AbortSignal.timeout(15000),
     ...(body && {
-      headers: { 'Content-Type': 'application/json', 'X-SolarGuard': '1' },
+      headers: { 'Content-Type': 'application/json', 'X-Solynk': '1' },
       body: JSON.stringify(body),
     }),
   })

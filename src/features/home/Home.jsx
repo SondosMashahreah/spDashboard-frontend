@@ -19,7 +19,7 @@ function Panel({ side, href, children, path }) {
 
 export default function Home() {
   return (
-    <section className="home" aria-label="SolarGuard">
+    <section className="home" aria-label="Solynk">
       <div className="model">
         <picture>
           <source media="(max-aspect-ratio: 4/5)" srcSet={portrait} />

@@ -2,15 +2,15 @@
 // Samples represent the average power over the preceding 15 minutes.
 export const sites = ['roof', 'farm']
 export const devices = [
-  { id: 'SG-001', site: 'roof', status: 'normal', last: 16, volts: 17.6, temp: 32 },
-  { id: 'SG-002', site: 'roof', status: 'shade', last: 16, volts: 16.4, temp: 30 },
-  { id: 'SG-003', site: 'farm', status: 'offline', last: 10 },
+  { id: 'SL-001', site: 'roof', status: 'normal', last: 16, volts: 17.6, temp: 32 },
+  { id: 'SL-002', site: 'roof', status: 'shade', last: 16, volts: 16.4, temp: 30 },
+  { id: 'SL-003', site: 'farm', status: 'offline', last: 10 },
 ]
 
 export const events = [
-  { id: 'E-102', device: 'SG-002', day: 29, start: 14.5, end: 16, type: 'shade', confidence: 86 },
-  { id: 'E-101', device: 'SG-003', day: 29, start: 10, end: 16, type: 'offline' },
-  { id: 'E-093', device: 'SG-001', day: 26, start: 9, end: 13, type: 'dust', confidence: 73, resolved: true },
+  { id: 'E-102', device: 'SL-002', day: 29, start: 14.5, end: 16, type: 'shade', confidence: 86 },
+  { id: 'E-101', device: 'SL-003', day: 29, start: 10, end: 16, type: 'offline' },
+  { id: 'E-093', device: 'SL-001', day: 26, start: 9, end: 13, type: 'dust', confidence: 73, resolved: true },
 ]
 
 export function date(day) {

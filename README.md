@@ -1,6 +1,6 @@
-# spDashboard Frontend
+# Solynk Frontend
 
-Frontend application for the spDashboard project.
+Frontend application for the Solynk project.
 
 ## Technology Stack
 

@@ -45,30 +45,30 @@ export default function Login({ onEnter }) {
     }
   }
   return (
-    <form className="sg-form account-form" onSubmit={submit}>
+    <form className="solynk-form account-form" onSubmit={submit}>
       <h1>{titles[mode]}</h1>
       {mode === 'verify' ?
         <><p>إذا كان البريد متاحًا للتسجيل، ستصلك رسالة على <bdi>{email}</bdi> برمز صالح لعشر دقائق.</p>
           <label htmlFor="signup-code">رمز التحقق</label>
           <input id="signup-code" name="code" dir="ltr" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required />
         </> :
-        <><label htmlFor="sg-email">البريد الإلكتروني</label>
-          <input id="sg-email" type="email" dir="ltr" autoComplete="username" required maxLength={254} value={email} onChange={e=>setEmail(e.target.value)} disabled={pending} />
+        <><label htmlFor="solynk-email">البريد الإلكتروني</label>
+          <input id="solynk-email" type="email" dir="ltr" autoComplete="username" required maxLength={254} value={email} onChange={e=>setEmail(e.target.value)} disabled={pending} />
         </>}
       {mode !== 'register' && <>
-        <label htmlFor="sg-pass">كلمة المرور {mode === 'verify' && '(١٥ حرفًا على الأقل)'}</label>
-        <div className="sg-field">
-          <input key={mode} id="sg-pass" dir="ltr" type={visible ? 'text' : 'password'} name="password"
+        <label htmlFor="solynk-pass">كلمة المرور {mode === 'verify' && '(١٥ حرفًا على الأقل)'}</label>
+        <div className="solynk-field">
+          <input key={mode} id="solynk-pass" dir="ltr" type={visible ? 'text' : 'password'} name="password"
             autoComplete={mode === 'login' ? 'current-password' : 'new-password'} minLength={15} maxLength={128} required />
           <button type="button" aria-pressed={visible} onClick={() => setVisible(!visible)}>{visible ? 'إخفاء' : 'إظهار'}</button>
         </div>
         {mode === 'verify' && <>
-          <label htmlFor="sg-confirm">تأكيد كلمة المرور</label>
-          <input id="sg-confirm" type="password" dir="ltr" autoComplete="new-password" name="confirm" minLength={15} maxLength={128} required />
+          <label htmlFor="solynk-confirm">تأكيد كلمة المرور</label>
+          <input id="solynk-confirm" type="password" dir="ltr" autoComplete="new-password" name="confirm" minLength={15} maxLength={128} required />
         </>}
       </>}
       {message && <p role="alert">{message}</p>}
-      <button className="sg-submit" disabled={pending}>{pending ? 'لحظة من فضلك…' : actions[mode]}</button>
+      <button className="solynk-submit" disabled={pending}>{pending ? 'لحظة من فضلك…' : actions[mode]}</button>
       <div className="account-links">
         <button type="button" disabled={pending} onClick={() => change(mode === 'login' ? 'register' : 'login')}>
           {mode === 'login' ? 'إنشاء حساب' : 'العودة للدخول'}
