@@ -1,3 +1,4 @@
+import Login from '../account/Login'
 import { useRef, useState } from 'react'
 import Scene from './Scene'
 import './landing.css'
@@ -14,37 +15,6 @@ function Icon({ name }) {
   }
   return <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round"><path d={paths[name]} /></svg>
-}
-
-function Login({ onEnter }) {
-  const [visible, setVisible] = useState(false)
-  const [error, setError] = useState(false)
-  function enter(event) {
-    event.preventDefault()
-    const data = new FormData(event.currentTarget)
-    if (data.get('email') === 'demo@example.com' && data.get('code') === 'solar') onEnter()
-    else setError(true)
-  }
-  return (
-    <form className="sg-form" onSubmit={enter} autoComplete="off">
-      <h1>تسجيل الدخول</h1>
-      <p>بيانات تجريبية جاهزة لاستكشاف المنصة.</p>
-      <label htmlFor="sg-email">البريد الإلكتروني</label>
-      <div className="sg-field">
-        <Icon name="mail" />
-        <input id="sg-email" dir="ltr" type="email" name="email" defaultValue="demo@example.com" required />
-      </div>
-      <label htmlFor="sg-pass">كلمة المرور التجريبية</label>
-      <div className="sg-field">
-        <Icon name="lock" />
-        <input id="sg-pass" dir="ltr" type={visible ? 'text' : 'password'} name="code" autoComplete="new-password" defaultValue="solar" required />
-        <button type="button" aria-label={visible ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور'}
-          aria-pressed={visible} onClick={() => setVisible(!visible)}><Icon name="eye" /></button>
-      </div>
-      {error && <p role="alert">بيانات التجربة هي <bdi>demo@example.com</bdi> وكلمة المرور <bdi>solar</bdi>.</p>}
-      <button className="sg-submit">دخول تجريبي <Icon name="arrow" /></button>
-    </form>
-  )
 }
 
 function About() {
