@@ -1,3 +1,4 @@
+import Landing from "./features/landing/Landing"
 import { useEffect, useState } from 'react'
 import Home from './features/home/Home'
 import Manage from './features/manage/Manage'
@@ -15,6 +16,7 @@ function currentPage() {
 
 export default function App() {
   const [page, setPage] = useState(currentPage)
+  const [demo, setDemo] = useState(false)
   const Page = page.component
 
   useEffect(() => {
@@ -25,6 +27,15 @@ export default function App() {
     window.addEventListener('hashchange', navigate)
     return () => window.removeEventListener('hashchange', navigate)
   }, [])
+
+  function changeSession(active) {
+    window.history.replaceState(null, "", "#/")
+    setPage(pages[0])
+    setDemo(active)
+    window.scrollTo(0, 0)
+  }
+
+  if (!demo) return <Landing onEnter={() => changeSession(true)} />
 
   return (
     <>
@@ -47,6 +58,7 @@ export default function App() {
       </header>}
       <main tabIndex={-1}>
         <Page />
+        <button className="leave-demo" lang="ar" onClick={() => changeSession(false)}>خروج من التجربة</button>
       </main>
     </>
   )
